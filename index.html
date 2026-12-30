@@ -3,107 +3,244 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090912">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#090910">
 <title>KHorshid AI Studio</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#090912;color:#f5f2ff;
- font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
- padding:25px 18px 50px;
-}
-header{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:800;letter-spacing:1px}
-.logo span{color:#b69aff}
-.tag{color:#aaa;font-size:12px}
-h1{font-size:30px;margin:42px 0 8px}
-.sub{color:#aaa;font-size:14px;line-height:1.6}
-.panel{
- background:#151522;border:1px solid #29283c;
- border-radius:18px;padding:18px;margin-top:22px;
-}
-label{display:block;font-size:14px;font-weight:600;margin-bottom:12px}
-textarea{
- width:100%;height:125px;resize:vertical;
- background:#0c0c16;color:white;border:1px solid #39364e;
- border-radius:12px;padding:14px;font-size:15px;
- outline:none;
-}
-.upload{
- border:1px dashed #71608f;border-radius:14px;
- padding:22px;text-align:center;color:#c5b4ed;
- cursor:pointer;
-}
+body{margin:0;background:#090910;color:#f5f2ff;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+header{padding:23px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252333}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}
+.logo span{color:#b58aff}
+.status{font-size:10px;color:#b9a2df;border:1px solid #54436f;padding:7px 10px;border-radius:20px}
+main{padding:24px 18px 110px;max-width:650px;margin:auto}
+h1{font-size:30px;line-height:1.2;margin:23px 0 8px}
+.purple{color:#bd9aff}
+.muted{color:#9894a8;font-size:13px;line-height:1.7}
+.tabs{display:flex;gap:9px;margin:27px 0}
+.tab{flex:1;padding:13px 5px;background:#171622;border:1px solid #302c40;border-radius:12px;color:#aaa;font-size:12px}
+.tab.active{background:#302343;border-color:#a47bdc;color:white}
+.panel{background:#15141f;border:1px solid #302c40;padding:17px;border-radius:17px;margin-bottom:16px}
+.label{font-size:13px;font-weight:700;display:block;margin-bottom:12px}
+textarea,select,input[type=text]{width:100%;background:#0b0a12;border:1px solid #393448;border-radius:11px;color:white;padding:13px;font-size:14px;outline:none}
+textarea{height:125px;resize:vertical;line-height:1.6}
+.upload{display:block;text-align:center;padding:24px 12px;border:1px dashed #71608d;border-radius:13px;color:#c7afea;font-size:13px}
 .upload input{display:none}
-button{
- width:100%;border:0;border-radius:13px;
- padding:16px;background:linear-gradient(100deg,#9874e8,#c17bdc);
- color:white;font-size:16px;font-weight:700;margin-top:18px;
-}
-#preview{max-width:100%;max-height:250px;display:none;
- margin-top:15px;border-radius:12px}
-.note{font-size:12px;color:#999;line-height:1.6;margin-top:18px}
-footer{text-align:center;color:#777;font-size:12px;margin-top:40px}
+#preview{width:100%;max-height:250px;object-fit:contain;border-radius:12px;margin-top:13px;display:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+select{font-size:13px}
+button{cursor:pointer}
+.generate{width:100%;padding:17px;border:0;border-radius:13px;background:linear-gradient(110deg,#956be2,#c17bdc);color:white;font-size:16px;font-weight:800;margin-top:5px}
+.secondary{background:#242131;color:#ddd;border:1px solid #413950;padding:12px;border-radius:10px;font-size:12px}
+.actions{display:flex;gap:9px;margin-top:14px}
+.actions button{flex:1}
+.notice{background:#201b2b;border:1px solid #514064;padding:13px;border-radius:12px;color:#c6b6df;font-size:12px;line-height:1.7;margin-top:15px}
+.project{background:#171622;border:1px solid #302c40;border-radius:12px;padding:13px;margin-top:10px;font-size:13px}
+.project small{display:block;color:#999;margin-top:6px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#11101a;border-top:1px solid #302c40;display:flex;justify-content:space-around;padding:14px 5px calc(14px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;border:0;color:#aaa;font-size:11px}
+nav button.active{color:#c5a5ff}
+.hidden{display:none}
+footer{text-align:center;color:#716d7c;font-size:11px;padding:25px}
 </style>
 </head>
 <body>
 <header>
  <div class="logo">KH<span>orshid</span>.ai</div>
- <div class="tag">PERSONAL AI STUDIO</div>
+ <div class="status">PERSONAL STUDIO</div>
 </header>
 
-<h1>Create something<br><span style="color:#b69aff">extraordinary.</span></h1>
-<p class="sub">Your personal space for experimental AI video creation.</p>
+<main>
+<section id="create">
+ <h1>Imagine it.<br><span class="purple">Create it.</span></h1>
+ <p class="muted">Your private creative studio. Turn your imagination into moving images.</p>
 
-<div class="panel">
- <label for="prompt">Your video prompt</label>
- <textarea id="prompt" placeholder="Describe the video you imagine..."></textarea>
+ <div class="tabs">
+  <button class="tab active" id="textTab" onclick="setMode('text')">Text to Video</button>
+  <button class="tab" id="imageTab" onclick="setMode('image')">Image to Video</button>
+ </div>
 
- <div style="height:22px"></div>
- <label>Reference image</label>
- <label class="upload">
-  <input type="file" id="image" accept="image/*">
-  ＋ Upload an image or drawing
- </label>
- <img id="preview" alt="Image preview">
+ <div class="panel">
+  <label class="label">YOUR PROMPT</label>
+  <textarea id="prompt" placeholder="Describe your scene in detail..."></textarea>
+  <p class="muted">Tip: Describe the subject, environment, lighting and camera movement.</p>
+ </div>
 
- <button id="prepare">Prepare my experiment ✦</button>
- <p class="note" id="message">
- Demo version · No paid API connected.
- </p>
-</div>
+ <div class="panel" id="imagePanel">
+  <label class="label">REFERENCE IMAGE</label>
+  <label class="upload">
+   <input type="file" id="imageInput" accept="image/*">
+   <span id="uploadText">＋ Choose an image from your iPhone</span>
+  </label>
+  <img id="preview" alt="Your reference image">
+ </div>
 
-<footer>KHorshid.ai · Made for creativity</footer>
+ <div class="panel">
+  <label class="label">VIDEO SETTINGS</label>
+  <div class="grid">
+   <div>
+    <label class="muted">Duration</label>
+    <select id="duration">
+     <option value="5">5 seconds</option>
+     <option value="10">10 seconds</option>
+    </select>
+   </div>
+   <div>
+    <label class="muted">Aspect ratio</label>
+    <select id="ratio">
+     <option value="16:9">16:9 Landscape</option>
+     <option value="9:16">9:16 Portrait</option>
+     <option value="1:1">1:1 Square</option>
+    </select>
+   </div>
+   <div>
+    <label class="muted">Style</label>
+    <select id="style">
+     <option>Cinematic</option>
+     <option>Realistic</option>
+     <option>Anime</option>
+     <option>Fantasy</option>
+     <option>Animation</option>
+    </select>
+   </div>
+   <div>
+    <label class="muted">Quality preference</label>
+    <select id="quality">
+     <option>Standard</option>
+     <option>High</option>
+    </select>
+   </div>
+  </div>
+ </div>
+
+ <button class="generate" onclick="generate()">✦ Generate Video</button>
+ <div class="notice" id="notice">
+  The video engine is not connected yet. Your settings and projects can be saved, but actual video generation will become available after connecting a compatible engine.
+ </div>
+ <div class="actions">
+  <button class="secondary" onclick="saveProject()">Save Project</button>
+  <button class="secondary" onclick="clearForm()">Clear</button>
+ </div>
+</section>
+
+<section id="library" class="hidden">
+ <h1>Your <span class="purple">Library</span></h1>
+ <p class="muted">Your saved creative projects.</p>
+ <div id="projects"></div>
+</section>
+
+<section id="about" class="hidden">
+ <h1>About <span class="purple">KHorshid</span></h1>
+ <div class="panel">
+  <p>KHorshid AI is your personal creative studio.</p>
+  <p class="muted">Designed for ideas, experiments and visual storytelling.</p>
+  <p class="muted">Version 1.0 · Personal Edition</p>
+ </div>
+</section>
+<footer>KHorshid.ai · Made for imagination</footer>
+</main>
+
+<nav>
+ <button class="active" onclick="showPage('create',this)">✦ Create</button>
+ <button onclick="showPage('library',this)">▣ Library</button>
+ <button onclick="showPage('about',this)">◈ About</button>
+</nav>
 
 <script>
-const imageInput=document.getElementById('image');
-const preview=document.getElementById('preview');
-const promptBox=document.getElementById('prompt');
-const message=document.getElementById('message');
+let mode='text';
+let selectedImage=null;
 
-imageInput.addEventListener('change',()=>{
- const file=imageInput.files[0];
+function setMode(m){
+ mode=m;
+ document.getElementById('textTab').classList.toggle('active',m==='text');
+ document.getElementById('imageTab').classList.toggle('active',m==='image');
+ document.getElementById('imagePanel').style.display=m==='image'?'block':'none';
+}
+
+document.getElementById('imageInput').addEventListener('change',function(){
+ const file=this.files[0];
  if(!file)return;
- preview.src=URL.createObjectURL(file);
- preview.style.display='block';
-});
-
-document.getElementById('prepare').addEventListener('click',()=>{
- const prompt=promptBox.value.trim();
- if(!prompt){
-  message.textContent='Please write a video prompt first.';
+ if(file.size>8*1024*1024){
+  alert('Please choose an image smaller than 8 MB.');
+  this.value='';
   return;
  }
- const blob=new Blob([prompt],{type:'text/plain'});
- const url=URL.createObjectURL(blob);
- const a=document.createElement('a');
- a.href=url;
- a.download='KHorshid-video-prompt.txt';
- a.click();
- URL.revokeObjectURL(url);
- message.textContent='Your prompt has been saved. Video generation engine is not connected yet.';
+ selectedImage=file;
+ const reader=new FileReader();
+ reader.onload=e=>{
+  document.getElementById('preview').src=e.target.result;
+  document.getElementById('preview').style.display='block';
+  document.getElementById('uploadText').textContent=file.name;
+ };
+ reader.readAsDataURL(file);
 });
+
+function getProjects(){
+ try{return JSON.parse(localStorage.getItem('khai_projects')||'[]')}
+ catch(e){return []}
+}
+
+function saveProject(){
+ const prompt=document.getElementById('prompt').value.trim();
+ if(!prompt){alert('Write a prompt first.');return}
+ const projects=getProjects();
+ projects.unshift({
+  prompt:prompt,
+  mode:mode,
+  duration:document.getElementById('duration').value,
+  ratio:document.getElementById('ratio').value,
+  style:document.getElementById('style').value,
+  date:new Date().toLocaleString()
+ });
+ try{
+  localStorage.setItem('khai_projects',JSON.stringify(projects.slice(0,30)));
+  alert('Project saved to this browser.');
+ }catch(e){alert('Storage is full. Try a shorter prompt.')}
+}
+
+function renderProjects(){
+ const projects=getProjects();
+ const container=document.getElementById('projects');
+ if(!projects.length){
+  container.innerHTML='<p class="muted">No saved projects yet.</p>';
+  return;
+ }
+ container.innerHTML=projects.map(p=>
+  '<div class="project"><strong>'+escapeHTML(p.prompt)+'</strong><small>'+
+  escapeHTML(p.mode)+' · '+escapeHTML(p.duration)+' sec · '+escapeHTML(p.ratio)+
+  ' · '+escapeHTML(p.style)+'<br>'+escapeHTML(p.date)+'</small></div>'
+ ).join('');
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function generate(){
+ const prompt=document.getElementById('prompt').value.trim();
+ if(!prompt){alert('Please write a prompt first.');return}
+ if(mode==='image'&&!selectedImage){alert('Please upload an image first.');return}
+ alert('Your project is ready to connect to a video generation engine. Actual video generation is not connected yet.');
+}
+
+function clearForm(){
+ document.getElementById('prompt').value='';
+ document.getElementById('imageInput').value='';
+ document.getElementById('preview').style.display='none';
+ document.getElementById('uploadText').textContent='＋ Choose an image from your iPhone';
+ selectedImage=null;
+}
+
+function showPage(page,button){
+ ['create','library','about'].forEach(id=>
+  document.getElementById(id).classList.toggle('hidden',id!==page)
+ );
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ if(page==='library')renderProjects();
+}
+
+setMode('text');
 </script>
 </body>
 </html>
