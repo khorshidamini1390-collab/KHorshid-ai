@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090912">
+<title>KHorshid AI Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090912;color:#f5f2ff;
+ font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+ padding:25px 18px 50px;
+}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:800;letter-spacing:1px}
+.logo span{color:#b69aff}
+.tag{color:#aaa;font-size:12px}
+h1{font-size:30px;margin:42px 0 8px}
+.sub{color:#aaa;font-size:14px;line-height:1.6}
+.panel{
+ background:#151522;border:1px solid #29283c;
+ border-radius:18px;padding:18px;margin-top:22px;
+}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:12px}
+textarea{
+ width:100%;height:125px;resize:vertical;
+ background:#0c0c16;color:white;border:1px solid #39364e;
+ border-radius:12px;padding:14px;font-size:15px;
+ outline:none;
+}
+.upload{
+ border:1px dashed #71608f;border-radius:14px;
+ padding:22px;text-align:center;color:#c5b4ed;
+ cursor:pointer;
+}
+.upload input{display:none}
+button{
+ width:100%;border:0;border-radius:13px;
+ padding:16px;background:linear-gradient(100deg,#9874e8,#c17bdc);
+ color:white;font-size:16px;font-weight:700;margin-top:18px;
+}
+#preview{max-width:100%;max-height:250px;display:none;
+ margin-top:15px;border-radius:12px}
+.note{font-size:12px;color:#999;line-height:1.6;margin-top:18px}
+footer{text-align:center;color:#777;font-size:12px;margin-top:40px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">KH<span>orshid</span>.ai</div>
+ <div class="tag">PERSONAL AI STUDIO</div>
+</header>
+
+<h1>Create something<br><span style="color:#b69aff">extraordinary.</span></h1>
+<p class="sub">Your personal space for experimental AI video creation.</p>
+
+<div class="panel">
+ <label for="prompt">Your video prompt</label>
+ <textarea id="prompt" placeholder="Describe the video you imagine..."></textarea>
+
+ <div style="height:22px"></div>
+ <label>Reference image</label>
+ <label class="upload">
+  <input type="file" id="image" accept="image/*">
+  ＋ Upload an image or drawing
+ </label>
+ <img id="preview" alt="Image preview">
+
+ <button id="prepare">Prepare my experiment ✦</button>
+ <p class="note" id="message">
+ Demo version · No paid API connected.
+ </p>
+</div>
+
+<footer>KHorshid.ai · Made for creativity</footer>
+
+<script>
+const imageInput=document.getElementById('image');
+const preview=document.getElementById('preview');
+const promptBox=document.getElementById('prompt');
+const message=document.getElementById('message');
+
+imageInput.addEventListener('change',()=>{
+ const file=imageInput.files[0];
+ if(!file)return;
+ preview.src=URL.createObjectURL(file);
+ preview.style.display='block';
+});
+
+document.getElementById('prepare').addEventListener('click',()=>{
+ const prompt=promptBox.value.trim();
+ if(!prompt){
+  message.textContent='Please write a video prompt first.';
+  return;
+ }
+ const blob=new Blob([prompt],{type:'text/plain'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;
+ a.download='KHorshid-video-prompt.txt';
+ a.click();
+ URL.revokeObjectURL(url);
+ message.textContent='Your prompt has been saved. Video generation engine is not connected yet.';
+});
+</script>
+</body>
+</html>
